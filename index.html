@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peneira Ofertas · Grupos</title>
+<meta name="description" content="Escolha seu grupo de ofertas no WhatsApp. Só o que vale a pena.">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="Peneira Ofertas · Qual é o seu grupo?">
+<meta property="og:description" content="As melhores ofertas do dia, já filtradas, direto no seu WhatsApp.">
+<meta property="og:image" content="https://peneiragrupos.com.br/fotos/geral.jpg">
+<meta property="og:url" content="https://peneiragrupos.com.br/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800;900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vitrine escura e confiante, na linha da referência (achadosgrupo), com as cores do Peneira
+   IDEA: cada grupo é uma "ficha" numerada de vitrine: foto grande, nome, botão faixa
+   PICTURE: a foto real de cada categoria ocupando o card inteiro, texto por cima
+   COLOUR and TYPE: verde quase preto, creme, amarelo da marca no botão e no sublinhado; Inter Tight 900 + JetBrains Mono nos rótulos
+   LAYOUT: logo, rótulo, título vazado + cheio, cards em coluna (2 no computador), Olívia separada, rodapé curto */
+:root{color-scheme:dark;--bg:#0A0D06;--bg2:#12170B;--card:#141A0D;--linha:#2B3420;
+  --creme:#F2EEE4;--mute:#A3AA92;--amarelo:#F5C542;--vermelho:#D9483B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1B2410,var(--bg) 60%) fixed,var(--bg);color:var(--creme);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(6vw,20px)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.logo{display:flex;align-items:center;gap:10px;padding:28px 0 0;height:84px}
+.logo img{height:44px;width:auto;display:block}
+.logo img{height:46px;border-radius:50%}.logo .txt{font:900 17px/1 "Inter Tight",sans-serif;letter-spacing:.16em}
+.eyebrow{display:flex;align-items:center;gap:14px;margin:44px 0 18px;color:var(--mute);font-size:13px;letter-spacing:.32em;text-transform:uppercase}
+.eyebrow::before{content:"";width:48px;height:1px;background:var(--linha);flex:none}
+h1{margin:0;font:900 clamp(52px,13vw,104px)/.92 "Inter Tight",sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+h1 .vazado{display:block;color:transparent;-webkit-text-stroke:2px #A3AA8C}
+h1 .cheio{display:inline-block;position:relative;padding-bottom:10px}
+h1 .cheio::after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:9px;border-radius:9px;background:linear-gradient(90deg,var(--amarelo),#E9893A 70%,var(--vermelho))}
+.intro{display:flex;gap:18px;align-items:flex-start;margin:30px 0 44px}
+.pill{border:1px solid var(--linha);border-radius:999px;padding:7px 14px;font-size:14px;white-space:nowrap;flex:none}
+.intro p{margin:0;color:var(--mute);font-size:clamp(17px,2.4vw,20px);line-height:1.45}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:22px}
+.card{border:1px solid var(--linha);border-radius:26px;overflow:hidden;background:var(--card)}
+.foto{position:relative;aspect-ratio:16/10;background:#141A0D}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,6,.5) 0%,rgba(10,13,6,0) 26%,rgba(10,13,6,0) 42%,rgba(10,13,6,.9) 92%)}
+.topo{position:absolute;z-index:1;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(10,13,6,.72);backdrop-filter:blur(6px);border:1px solid rgba(242,238,228,.14);border-radius:999px;padding:9px 16px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.chip i{font-style:normal;color:var(--amarelo);margin:0 6px}
+.chip.st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7BE08F;margin-right:10px;vertical-align:1px}
+.chip.breve::before{background:var(--amarelo)}
+.texto{position:absolute;z-index:1;left:22px;right:22px;bottom:18px}
+.texto h3{margin:0 0 4px;font:900 clamp(22px,4vw,30px)/1.02 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:-.015em}
+.texto p{margin:0;color:#DEE0D6;font-size:16px;line-height:1.4;max-width:26em}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding:0 20px 0 26px;background:var(--amarelo);color:#0A0D06;text-decoration:none;font:900 18px/1 "Inter Tight",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.btn .seta{width:50px;height:50px;border-radius:50%;background:#0A0D06;display:grid;place-items:center;flex:none;transition:transform .2s}
+.btn .seta svg{width:22px;height:22px}
+.btn:hover .seta{transform:translateX(3px)}
+.btn:focus-visible{outline:3px solid var(--creme);outline-offset:-6px}
+.btn.off{background:var(--bg2);color:var(--mute);cursor:default}
+.btn.off .seta{background:var(--linha)}
+.rodape-card{padding:16px 26px;color:var(--mute);font-size:13.5px;letter-spacing:.02em}
+.indica{margin-top:64px}
+.indica .card{border-color:#3A2E25;background:#17120E}
+
+.indica .foto::after{background:linear-gradient(180deg,rgba(20,14,10,.5) 0%,rgba(20,14,10,0) 30%,rgba(20,14,10,0) 40%,rgba(20,14,10,.92) 90%)}
+.indica .btn{background:#EBDCC8;color:#1E1712}.indica .btn .seta{background:#1E1712}
+footer{margin-top:56px;border-top:1px solid var(--linha);padding:24px 0 44px;color:var(--mute);font-size:12.5px;letter-spacing:.06em}
+footer p{margin:0 0 6px}
+@media(max-width:520px){.foto{aspect-ratio:4/3}.chip{font-size:12px;padding:8px 12px;letter-spacing:.06em}.chip i{margin:0 4px}.btn{min-height:68px;font-size:16px}.intro{gap:14px}.eyebrow{letter-spacing:.16em;font-size:11.5px}.eyebrow::before{width:24px}}
+@media(prefers-reduced-motion:reduce){.btn .seta{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><img src="logo.png" alt=""><span class="txt">PENEIRA OFERTAS</span></div>
+
+  <div class="eyebrow mono"><span><span id="qtd"></span> grupos no WhatsApp</span></div>
+  <h1><span class="vazado">Qual é o</span><span class="cheio">seu grupo?</span></h1>
+  <div class="intro"><span class="pill mono">Grátis</span><p>As melhores ofertas do dia, já filtradas, direto no seu WhatsApp.</p></div>
+
+  <div class="grade" id="grupos"></div>
+
+  <section class="indica">
+    <div class="eyebrow mono" style="margin-top:0">Indicamos também</div>
+    <div class="grade" id="indicados"></div>
+  </section>
+
+  <footer class="mono">
+    <p>A gente não vende nada: a compra é direto na loja. Links de afiliado, sem custo extra pra você.</p>
+    <p>Usamos cookies da Meta para medir anúncios. · @peneira_ofertas</p>
+  </footer>
+</div>
+
+<script>
+{
+  // ====== CONFIGURAÇÃO: links dos grupos e fotos ======
+  const PIXEL_ID = ""; // ex.: "123456789012345"
+  const GRUPOS = [
+    {id:"geral",    nome:"Peneira Ofertas", cat:"Geral",       txt:"O melhor do dia, de tudo um pouco.",  nota:"Grupo principal · vagas limitadas",
+     link:"https://chat.whatsapp.com/EzEXN2V7iiX9Rsh7Zq7vC3", foto:"fotos/geral.jpg",    pos:"50% 50%"},
+    {id:"notebook", nome:"Peneira Notebook", cat:"Notebook",   txt:"Só modelo que vale o que custa.",     nota:"Só notebook · vagas limitadas",
+     link:"https://chat.whatsapp.com/GAIaFdzDJyKISIpWMNbwXq", foto:"fotos/notebook.jpg", pos:"42% 50%"},
+    {id:"ar",       nome:"Peneira Ar‑condicionado", cat:"Ar", txt:"Split e portátil no preço certo.", nota:"Só ar-condicionado · vagas limitadas",
+     link:"https://chat.whatsapp.com/IRnXFkgojpfAQdTFYNHMgr", foto:"fotos/ar.jpg",       pos:"48% 50%"},
+    {id:"cadeira",  nome:"Peneira Home Office", cat:"Home office", txt:"Cadeira e setup pra trabalhar bem.", nota:"Cadeira, mesa e setup",
+     link:"",                                                  foto:"fotos/cadeira.jpg",  pos:"34% 50%"}
+  ];
+  const INDICADOS = [
+    {id:"olivia", nome:"Casa com Olívia", cat:"Casa e decor", txt:"Achados de casa e decoração.", nota:"Casa e decor · vagas limitadas",
+     link:"https://chat.whatsapp.com/BtWVeEuMJiBAJ9gqtJGgAG", foto:"fotos/olivia.jpg", pos:"55% 50%"}
+  ];
+  // ====================================================
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const SETA = '<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C542" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+  const n2 = i => String(i).padStart(2, "0");
+
+  const card = (g, i, numerar) => {
+    const ativo = !!g.link;
+    const rotulo = numerar ? `${n2(i + 1)}<i>·</i>${esc(g.cat)}` : esc(g.cat);
+    return `<article class="card">
+      <div class="foto"><img src="${esc(g.foto)}" style="object-position:${esc(g.pos)}" alt="" loading="lazy">
+        <div class="topo"><span class="chip mono">${rotulo}</span><span class="chip st mono ${ativo ? "" : "breve"}">${ativo ? "Vagas abertas" : "Em breve"}</span></div>
+        <div class="texto"><h3>${esc(g.nome)}</h3><p>${esc(g.txt)}</p></div>
+      </div>
+      ${ativo
+        ? `<a class="btn" href="${esc(g.link)}" data-grupo="${esc(g.id)}" rel="noopener">Entrar no grupo ${SETA}</a>`
+        : `<span class="btn off" aria-disabled="true">Em breve ${SETA}</span>`}
+      <div class="rodape-card mono">${esc(g.nota)}</div>
+    </article>`;
+  };
+  document.getElementById("qtd").textContent = n2(GRUPOS.length);
+    document.getElementById("grupos").innerHTML = GRUPOS.map((g, i) => card(g, i, true)).join("");
+  document.getElementById("indicados").innerHTML = INDICADOS.map((g, i) => card(g, i, false)).join("");
+
+  // Pixel: só carrega com ID. Cada clique vira "Lead" com o nome do grupo.
+  if (PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-grupo]");
+    if (!a || !window.fbq) return;
+    e.preventDefault();
+    fbq('track', 'Lead', {content_name: a.dataset.grupo});
+    setTimeout(() => { location.href = a.href; }, 300);
+  });
+}
+</script>
+</body>
+</html>
