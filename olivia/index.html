@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa com Olívia · Grupo de achados de casa</title>
+<meta name="description" content="Achados bonitos pra casa, com preço bom, todo dia no WhatsApp. Grátis.">
+<meta property="og:title" content="Vem pro grupo de achados de casa da Olívia">
+<meta property="og:description" content="Coisas bonitas pra casa, com preço bom, direto no seu WhatsApp. Grátis.">
+<meta property="og:image" content="https://peneiragrupos.com.br/olivia/fotos/olivia.jpg">
+<meta property="og:url" content="https://peneiragrupos.com.br/olivia/">
+<link rel="icon" href="fotos/olivia.jpg">
+<meta name="theme-color" content="#F6F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOZ: uma amiga que manda achados de casa. Perto, calma, sem grito de promoção.
+   IDEIA: a página é um bilhete da Olívia: foto dela numa janela em arco, conversa curta, um botão só.
+   CORES e LETRA: creme de fundo, petróleo da marca, laranja só no que se toca. Cormorant (títulos, itálico de carinho) + DM Sans. */
+:root{
+  --creme:#F6F1EA; --bege:#E7DCCD; --bege2:#EFE6DA;
+  --petroleo:#2F4F5A; --petroleo2:#24404A;
+  --laranja:#D9772B; --laranja2:#C4661E;
+  --texto:#33302C; --suave:#6E665D;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--texto);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+em{font-style:italic;color:var(--laranja2)}
+
+/* topo */
+.perfil{display:flex;align-items:center;gap:10px;padding:18px 0 6px}
+.perfil img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--laranja)}
+.perfil b{display:block;font-size:15px;line-height:1.1}
+.perfil span{font-size:13px;color:var(--suave)}
+
+/* primeira dobra */
+.hero{display:grid;gap:18px;padding:10px 0 34px}
+.arco{position:relative;margin:0 auto;width:min(68vw,300px);aspect-ratio:4/5}
+.arco img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:999px 999px 26px 26px;display:block;box-shadow:0 18px 40px -22px rgba(47,79,90,.55)}
+.arco::before{content:"";position:absolute;inset:-9px -9px 9px 9px;border:1.5px solid var(--petroleo);border-radius:999px 999px 30px 30px;opacity:.35;z-index:-1}
+.balao{position:absolute;left:-14px;bottom:22px;background:#fff;border-radius:18px 18px 18px 4px;padding:9px 14px;font-size:14px;font-weight:500;box-shadow:0 8px 20px -10px rgba(51,48,44,.35);transform:rotate(-3deg)}
+.balao::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3DBE6B;margin-right:8px;vertical-align:1px}
+h1{margin:0;font:600 clamp(36px,8.6vw,62px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;color:var(--petroleo);text-align:center}
+.oi{display:block;font-size:.56em;font-style:italic;font-weight:500;color:var(--suave);margin-bottom:6px}
+.lead{margin:0 auto;max-width:30em;text-align:center;font-size:clamp(16.5px,2.2vw,19px);color:var(--texto)}
+
+.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;margin:6px auto 0;min-height:62px;padding:0 24px;border-radius:999px;background:var(--laranja);color:#fff;text-decoration:none;font:700 18px/1 "DM Sans",sans-serif;box-shadow:0 12px 26px -12px rgba(196,102,30,.8);transition:background .2s,transform .2s}
+.cta:hover{background:var(--laranja2);transform:translateY(-1px)}
+.cta:focus-visible{outline:3px solid var(--petroleo);outline-offset:3px}
+.cta svg{width:24px;height:24px;flex:none}
+.garantias{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:var(--suave)}
+.garantias li::before{content:"✓";color:var(--petroleo);font-weight:700;margin-right:6px}
+
+/* seções */
+section{padding:44px 0}
+h2{margin:0 0 8px;font:600 clamp(30px,5.6vw,44px)/1.05 "Cormorant Garamond",Georgia,serif;color:var(--petroleo);text-align:center}
+.sub{margin:0 auto 26px;text-align:center;color:var(--suave);max-width:28em}
+
+/* o que aparece: fotos tipo polaroid, rolando de lado no celular */
+.vitrine{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 22px 22px;margin:0 -22px;scrollbar-width:none}
+.vitrine::-webkit-scrollbar{display:none}
+.polaroid{flex:0 0 62%;max-width:240px;scroll-snap-align:center;background:#fff;padding:10px 10px 14px;border-radius:6px;box-shadow:0 14px 28px -18px rgba(51,48,44,.5)}
+.polaroid:nth-child(odd){transform:rotate(-2deg)}
+.polaroid:nth-child(even){transform:rotate(1.6deg)}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:3px}
+.polaroid p{margin:10px 2px 0;font:italic 600 21px/1.1 "Cormorant Garamond",serif;color:var(--petroleo);text-align:center}
+.etiquetas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.etiquetas span{background:var(--bege);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.etiquetas span.destaque{background:var(--petroleo);color:var(--creme)}
+
+/* bilhete */
+.bilhete{position:relative;max-width:620px;margin:0 auto;background:#FFFCF7;border-radius:4px;padding:34px 28px 28px;box-shadow:0 20px 40px -28px rgba(51,48,44,.55);transform:rotate(-.6deg)}
+.bilhete::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(217,119,43,.28);transform:rotate(2deg)}
+.bilhete h2{text-align:left;font-size:clamp(28px,5vw,36px)}
+.bilhete p{margin:0 0 14px}
+.assina{display:flex;align-items:center;gap:12px;margin-top:18px}
+.assina img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.assina b{font:italic 600 26px/1 "Cormorant Garamond",serif;color:var(--petroleo)}
+
+/* como funciona */
+.passos{display:grid;gap:14px;max-width:760px;margin:0 auto;padding:0;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;display:flex;gap:16px;align-items:flex-start;background:var(--bege2);border-radius:20px;padding:18px 20px}
+.passos li::before{content:counter(p);flex:none;width:40px;height:40px;border-radius:50%;background:var(--petroleo);color:var(--creme);display:grid;place-items:center;font:700 17px/1 "DM Sans",sans-serif}
+.passos b{display:block;margin-bottom:2px}
+.passos span{color:var(--suave);font-size:15.5px}
+
+/* pedido */
+.pedido{max-width:760px;margin:0 auto;display:flex;gap:18px;align-items:center;background:#FFFCF7;border:1.5px dashed rgba(47,79,90,.35);border-radius:24px;padding:24px}
+.pedido .lupa{flex:none;width:54px;height:54px;border-radius:50%;background:var(--bege);display:grid;place-items:center}
+.pedido .lupa svg{width:26px;height:26px}
+.pedido h3{margin:0 0 4px;font:600 clamp(24px,4.4vw,30px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--petroleo)}
+.pedido p{margin:0 0 14px;color:var(--suave);font-size:15.5px}
+.btn2{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--petroleo);color:var(--petroleo);text-decoration:none;font-weight:700;font-size:15.5px;transition:background .2s,color .2s}
+.btn2:hover{background:var(--petroleo);color:var(--creme)}
+.btn2:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+@media(max-width:520px){.pedido{flex-direction:column;align-items:flex-start;padding:22px 20px}}
+
+/* perguntas */
+.faq{max-width:680px;margin:0 auto}
+details{border-bottom:1px solid var(--bege);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 2px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 26px/1 "DM Sans",sans-serif;color:var(--laranja);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 2px 16px;color:var(--suave)}
+
+/* fecho */
+.fecho{background:var(--petroleo);color:var(--creme);border-radius:32px;padding:44px 24px;text-align:center;margin:20px 0 0}
+.fecho h2{color:var(--creme)}
+.fecho h2 em{color:#F2B27C}
+.fecho p{margin:0 auto 22px;max-width:26em;color:#C9D4D6}
+.fecho .cta{box-shadow:none}
+
+footer{padding:30px 0 120px;color:var(--suave);font-size:13px;text-align:center}
+footer p{margin:0 0 6px}
+footer a{color:inherit}
+
+/* botão fixo no celular */
+.fixo{position:fixed;left:14px;right:14px;bottom:14px;z-index:9;transform:translateY(140%);transition:transform .3s}
+.fixo.on{transform:none}
+.fixo .cta{max-width:none;min-height:58px;font-size:17px}
+
+@media(min-width:860px){
+  .wrap{padding:0 40px}
+  .perfil{padding-top:28px}
+  .hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px;padding:30px 0 60px}
+  .hero .texto{order:-1}
+  h1,.lead{text-align:left}
+  .lead{margin:0}
+  .cta{margin:26px 0 0}
+  .garantias{justify-content:flex-start}
+  .arco{width:100%;max-width:400px}
+  .balao{left:-30px;bottom:40px;font-size:15px}
+  .vitrine{overflow:visible;justify-content:center;flex-wrap:wrap;padding:10px 0 22px;margin:0}
+  .polaroid{flex:0 0 180px}
+  .passos{grid-template-columns:repeat(3,1fr)}
+  .passos li{flex-direction:column}
+  .fecho{padding:60px 40px}
+  .fecho .cta{margin:0 auto}
+  .fixo{display:none}
+  footer{padding-bottom:50px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta,.fixo,summary::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="perfil">
+    <img src="fotos/olivia.jpg" alt="">
+    <div><b>Casa com Olívia</b><span>@casacomoliviaoficial</span></div>
+  </div>
+
+  <header class="hero">
+    <div class="arco">
+      <img src="fotos/olivia.jpg" alt="Olívia no sofá, com o celular na mão, fazendo joinha">
+      <div class="balao">achei mais coisa linda hoje</div>
+    </div>
+    <div class="texto">
+      <h1><span class="oi">Oi, que bom que você veio!</span>Vem pro meu grupo de <em>achados de casa</em></h1>
+      <p class="lead" style="margin-top:14px">Todo dia eu separo coisas bonitas pra casa, com preço bom, e mando no WhatsApp. Você olha com calma e só compra se gostar.</p>
+      <a class="cta js-grupo" href="#" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>Quero entrar no grupo</a>
+      <ul class="garantias"><li>Grátis</li><li>Só eu posto</li><li>Sai quando quiser</li></ul>
+    </div>
+  </header>
+
+  <section>
+    <h2>O que aparece <em>por lá</em></h2>
+    <p class="sub">Coisa que deixa a casa mais gostosa, sem gastar uma fortuna.</p>
+    <div class="vitrine">
+      <figure class="polaroid" style="margin:0"><img src="fotos/mesa.jpg" alt="Mesa posta de Natal" loading="lazy"><p>Mesa posta</p></figure>
+      <figure class="polaroid" style="margin:0"><img src="fotos/quarto.jpg" alt="Quarto com roupa de cama clara" loading="lazy"><p>Cama e quarto</p></figure>
+      <figure class="polaroid" style="margin:0"><img src="fotos/cozinha.jpg" alt="Cozinha organizada" loading="lazy"><p>Cozinha</p></figure>
+      <figure class="polaroid" style="margin:0"><img src="fotos/decor.jpg" alt="Mesa de madeira com vaso e abajur" loading="lazy"><p>Cantinhos e decor</p></figure>
+      <figure class="polaroid" style="margin:0"><img src="fotos/receber.jpg" alt="Bandeja de chá na sala" loading="lazy"><p>Receber gente</p></figure>
+    </div>
+    <div class="etiquetas"><span class="destaque">Até R$ 50</span><span>Natal</span><span>Organização</span><span>Plantas</span><span>Banho</span></div>
+  </section>
+
+  <section>
+    <div class="bilhete">
+      <h2>Por que eu fiz esse grupo</h2>
+      <p>Deixar a casa bonita não precisa custar caro. O difícil é achar: é muita loja, muito produto parecido e preço que sobe e desce toda hora.</p>
+      <p>Então eu faço esse garimpo por você. Olho avaliação, olho preço e mando só o que é bonito de verdade e está valendo a pena. Cada achado vai com foto, preço e o link da loja.</p>
+      <div class="assina"><img src="fotos/olivia.jpg" alt=""><b>Olívia</b></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como <em>funciona</em></h2>
+    <p class="sub">Simples assim.</p>
+    <ol class="passos">
+      <li><div><b>Toca no botão</b><span>O WhatsApp abre e você entra no grupo.</span></div></li>
+      <li><div><b>Recebe os achados do dia</b><span>Poucas mensagens, com foto, preço e link.</span></div></li>
+      <li><div><b>Gostou? Compra na loja</b><span>Sem compromisso: você compra só o que fizer sentido pra sua casa.</span></div></li>
+    </ol>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="pedido">
+      <div class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="#2F4F5A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div>
+      <div>
+        <h3>Procurando alguma coisa <em>específica?</em></h3>
+        <p>Um tapete do tamanho certo, um jogo de cama, um presente... Me manda uma mensagem no WhatsApp contando o que você precisa que eu procuro pra você.</p>
+        <a class="btn2 js-pedido" href="#" rel="noopener">Me chama no WhatsApp <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ficou com <em>dúvida?</em></h2>
+    <div class="faq">
+      <details><summary>É de graça mesmo?</summary><p>É. Você não paga nada pra entrar nem pra ficar.</p></details>
+      <details><summary>Vai lotar meu celular?</summary><p>Não. Só eu posto no grupo, então não vira conversa. São poucas mensagens por dia, e você pode silenciar se preferir.</p></details>
+      <details><summary>Vocês vendem os produtos?</summary><p>Não. A compra é direto na loja (Mercado Livre, Amazon, Shopee). Alguns links são de afiliado: a loja paga uma pequena comissão e o preço pra você continua o mesmo.</p></details>
+      <details><summary>Posso sair quando quiser?</summary><p>Claro. É só sair do grupo, sem precisar avisar ninguém.</p></details>
+    </div>
+  </section>
+
+  <div class="fecho">
+    <h2>Te espero <em>lá</em></h2>
+    <p>Os achados de hoje já estão no grupo.</p>
+    <a class="cta js-grupo" href="#" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>Entrar no grupo</a>
+  </div>
+
+  <footer>
+    <p>Links de afiliado, sem custo extra pra você. Usamos cookies da Meta para medir anúncios.</p>
+    <p><a href="https://instagram.com/casacomoliviaoficial" rel="noopener">@casacomoliviaoficial</a></p>
+  </footer>
+</div>
+
+<div class="fixo" id="fixo"><a class="cta js-grupo" href="#" rel="noopener">Quero entrar no grupo</a></div>
+
+<script>
+{
+  // ====== CONFIGURAÇÃO ======
+  const LINK_GRUPO = "https://chat.whatsapp.com/BtWVeEuMJiBAJ9gqtJGgAG"; // grupo Casa com Olívia
+  const LINK_PEDIDO = "https://wa.me/5511910570773?text=Oi%2C%20Ol%C3%ADvia%21%20T%C3%B4%20procurando%20"; // WhatsApp da Olívia, com o começo da mensagem pronto
+  const PIXEL_ID = "1341732144711554";   // pixel "Casa com Olívia" (separado do Peneira, pra não misturar públicos)
+  const DOMINIO_PIXEL = "peneiragrupos.com.br"; // pixel só liga no site de verdade (teste local não suja os dados)
+  // ==========================
+
+  document.querySelectorAll(".js-pedido").forEach(a => { a.href = LINK_PEDIDO; a.dataset.grupo = "olivia-pedido"; });
+  document.querySelectorAll(".js-grupo").forEach(a => { a.href = LINK_GRUPO; a.dataset.grupo = "olivia-lp"; });
+
+  // botão fixo aparece quando o botão principal sai da tela (e some no fecho)
+  const fixo = document.getElementById("fixo");
+  const alvos = document.querySelectorAll(".hero .cta, .fecho .cta");
+  const vis = new Map();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => vis.set(e.target, e.isIntersecting));
+    fixo.classList.toggle("on", ![...vis.values()].some(Boolean) && scrollY > 200);
+  });
+  alvos.forEach(el => io.observe(el));
+
+  if (PIXEL_ID && location.hostname.endsWith(DOMINIO_PIXEL)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-grupo]");
+    if (!a || !window.fbq) return;
+    e.preventDefault();
+    // entrar no grupo = Lead; pedir produto no WhatsApp = Contact (não mistura com o Lead)
+    fbq('track', a.classList.contains('js-pedido') ? 'Contact' : 'Lead', {content_name: a.dataset.grupo});
+    setTimeout(() => { location.href = a.href; }, 300);
+  });
+}
+</script>
+</body>
+</html>
