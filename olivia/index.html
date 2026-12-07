@@ -23,6 +23,7 @@
   --creme:#F6F1EA; --bege:#E7DCCD; --bege2:#EFE6DA;
   --petroleo:#2F4F5A; --petroleo2:#24404A;
   --laranja:#D9772B; --laranja2:#C4661E;
+  --zap:#1DA851; --zap2:#13823D; --zap3:#1A9A4A;
   --texto:#33302C; --suave:#6E665D;
 }
 *{box-sizing:border-box;min-width:0}
@@ -39,7 +40,7 @@ em{font-style:italic;color:var(--laranja2)}
 .perfil span{font-size:13px;color:var(--suave)}
 
 /* primeira dobra */
-.hero{display:grid;gap:18px;padding:10px 0 34px}
+.hero{display:grid;gap:14px;padding:6px 0 34px}
 .arco{position:relative;margin:0 auto;width:min(68vw,300px);aspect-ratio:4/5}
 .arco img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:999px 999px 26px 26px;display:block;box-shadow:0 18px 40px -22px rgba(47,79,90,.55)}
 .arco::before{content:"";position:absolute;inset:-9px -9px 9px 9px;border:1.5px solid var(--petroleo);border-radius:999px 999px 30px 30px;opacity:.35;z-index:-1}
@@ -49,18 +50,19 @@ h1{margin:0;font:600 clamp(36px,8.6vw,62px)/1.02 "Cormorant Garamond",Georgia,se
 .oi{display:block;font-size:.56em;font-style:italic;font-weight:500;color:var(--suave);margin-bottom:6px}
 .lead{margin:0 auto;max-width:30em;text-align:center;font-size:clamp(16.5px,2.2vw,19px);color:var(--texto)}
 
-.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;margin:6px auto 0;min-height:62px;padding:0 24px;border-radius:999px;background:var(--laranja);color:#fff;text-decoration:none;font:700 18px/1 "DM Sans",sans-serif;box-shadow:0 12px 26px -12px rgba(196,102,30,.8);transition:background .2s,transform .2s}
-.cta:hover{background:var(--laranja2);transform:translateY(-1px)}
+.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;margin:6px auto 0;min-height:64px;padding:0 24px;border-radius:16px;background:var(--zap);color:#fff;text-decoration:none;font:700 19px/1 "DM Sans",sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.18);box-shadow:0 5px 0 var(--zap2),0 16px 26px -12px rgba(19,130,61,.65);transition:background .15s,transform .1s,box-shadow .1s}
+.cta:hover{background:var(--zap3)}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--zap2),0 6px 14px -8px rgba(19,130,61,.6)}
 .cta:focus-visible{outline:3px solid var(--petroleo);outline-offset:3px}
 .cta svg{width:24px;height:24px;flex:none}
 .garantias{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:var(--suave)}
 .garantias li::before{content:"✓";color:var(--petroleo);font-weight:700;margin-right:6px}
 
 /* vagas */
-.selo{position:absolute;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;color:var(--petroleo);white-space:nowrap;box-shadow:0 8px 20px -10px rgba(51,48,44,.35)}
+.abertas{display:flex;justify-content:center;align-items:center;gap:8px;margin:8px 0 10px;font-size:14.5px;font-weight:700;color:var(--zap2)}
 .pulso{width:9px;height:9px;border-radius:50%;background:#3DBE6B;box-shadow:0 0 0 0 rgba(61,190,107,.6);animation:pulso 1.8s infinite}
 @keyframes pulso{70%{box-shadow:0 0 0 8px rgba(61,190,107,0)}100%{box-shadow:0 0 0 0 rgba(61,190,107,0)}}
-.aviso{margin:16px auto 0;text-align:center;color:var(--laranja2);font-weight:700;font-size:15px;line-height:1.4}
+.aviso{margin:12px auto 0;text-align:center;color:var(--laranja2);font-weight:700;font-size:15px;line-height:1.4}
 .fixo .tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px}
 .fixo .tag .pulso{width:7px;height:7px;background:#B9F5C9}
 
@@ -122,7 +124,6 @@ details p{margin:0 2px 16px;color:var(--suave)}
 .fecho h2{color:var(--creme)}
 .fecho h2 em{color:#F2B27C}
 .fecho p{margin:0 auto 22px;max-width:26em;color:#C9D4D6}
-.fecho .cta{box-shadow:none}
 
 footer{padding:30px 0 120px;color:var(--suave);font-size:13px;text-align:center}
 footer p{margin:0 0 6px}
@@ -141,7 +142,8 @@ footer a{color:inherit}
   h1,.lead{text-align:left}
   .lead{margin:0}
   .aviso{text-align:left;margin:20px 0 0}
-  .hero .aviso + .cta{margin-top:12px}
+  .abertas{justify-content:flex-start;margin:12px 0 10px}
+  .hero .abertas + .cta{margin-top:0}
   .cta{margin:26px 0 0}
   .garantias{justify-content:flex-start}
   .arco{width:100%;max-width:400px}
@@ -169,13 +171,13 @@ footer a{color:inherit}
   <header class="hero">
     <div class="arco">
       <img src="fotos/olivia.jpg" alt="Olívia no sofá, com o celular na mão, fazendo joinha">
-      <div class="selo"><span class="pulso"></span>Vagas abertas agora</div>
       <div class="balao">achei mais coisa linda hoje</div>
     </div>
     <div class="texto">
       <h1><span class="oi">Oi, que bom que você veio!</span>Vem pro meu grupo de <em>achados de casa</em></h1>
       <p class="lead" style="margin-top:14px">Todo dia eu separo coisas bonitas pra casa, com preço bom, e mando no WhatsApp. Você olha com calma e só compra se gostar.</p>
-      <p class="aviso">As vagas do grupo são limitadas. Aproveite quando estão disponíveis.</p>
+      <p class="aviso">Vagas limitadas. Aproveite quando estão disponíveis!</p>
+      <div class="abertas"><span class="pulso"></span>Vagas abertas agora</div>
       <a class="cta js-grupo" href="#" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>Quero entrar no grupo</a>
       <ul class="garantias"><li>Grátis</li><li>Só eu posto</li><li>Sai quando quiser</li></ul>
     </div>
